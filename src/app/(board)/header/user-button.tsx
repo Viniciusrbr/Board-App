@@ -1,7 +1,6 @@
 "use client"
 
 import { Loader2Icon, LogInIcon } from "lucide-react"
-import Image from "next/image"
 import { authClient } from "@/lib/auth-client"
 export function UserButton() {
   const { data: session, isPending } = authClient.useSession()
@@ -26,7 +25,8 @@ export function UserButton() {
           onClick={handleSignOut}
           className="size-8 rounded-full overflow-hidden cursor-pointer border-2 border-transparent hover:border-navy-200 transition-colors duration-150"
         >
-          <Image
+          {/** biome-ignore lint/performance/noImgElement: <GitHub Already Provides Optimized Images> */}
+          <img
             src={session.user.image ?? ""}
             alt={session.user.name}
             className="size-8 rounded-full"
