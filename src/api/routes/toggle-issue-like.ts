@@ -4,12 +4,7 @@ import type { AuthSession } from "../auth"
 import { db } from "../db"
 import { issueLikes, issues } from "../db/schema"
 import { requireAuth } from "../middlewares/auth"
-
-const LikeResponseSchema = z.object({
-  id: z.uuidv4(),
-  likes: z.number().int(),
-  liked: z.boolean(),
-})
+import { LikeResponseSchema } from "./schemas/issue-likes"
 
 const ErrorSchema = z.object({
   error: z.string(),
@@ -87,7 +82,7 @@ export const toggleIssueLike = app.openapi(route, async (c) => {
   const [existingLike] = await db
     .select()
     .from(issueLikes)
-    .where(and(eq(issueLikes.issueId, id), eq(issueLikes.userId, user?.id)))
+    .where(and(eq(issueLikes.issueId, id), eq(issueLikes.userId, user!.id)))
 
   let liked = false
 
@@ -95,7 +90,7 @@ export const toggleIssueLike = app.openapi(route, async (c) => {
     // Unlike: remove the like
     await db
       .delete(issueLikes)
-      .where(and(eq(issueLikes.issueId, id), eq(issueLikes.userId, user?.id)))
+      .where(and(eq(issueLikes.issueId, id), eq(issueLikes.userId, user!.id)))
 
     await db
       .update(issues)
@@ -107,7 +102,7 @@ export const toggleIssueLike = app.openapi(route, async (c) => {
     // Like: add the like
     await db.insert(issueLikes).values({
       issueId: id,
-      userId: user?.id,
+      userId: user!.id,
     })
 
     await db

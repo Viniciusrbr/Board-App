@@ -91,7 +91,7 @@ export const deleteComment = app.openapi(route, async (c) => {
   const [author] = await db
     .select()
     .from(users)
-    .where(eq(users.email, user?.email))
+    .where(eq(users.email, user!.email))
 
   if (existingComment.authorName !== author.name) {
     return c.json(

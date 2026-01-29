@@ -106,8 +106,8 @@ export const createComment = app.openapi(route, async (c) => {
     .insert(comments)
     .values({
       issueId: id,
-      authorName: user?.name,
-      authorAvatar: user?.image || "",
+      authorName: user!.name,
+      authorAvatar: user!.image || "",
       text: body.text,
     })
     .returning()
